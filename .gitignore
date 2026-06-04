@@ -1,0 +1,10 @@
+# Dependencies (regenerable via npm install)
+node_modules/
+
+# OS files
+.DS_Store
+
+# OwnYourCode framework — internal tooling, NOT part of the deliverable
+/ownyourcode/
+.claude/
+CLAUDE.md

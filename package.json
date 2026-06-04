@@ -1,0 +1,16 @@
+{
+  "name": "jonesautomationexercise",
+  "version": "1.0.0",
+  "description": "End-to-end Playwright automation that verifies the 'Request a call back' lead-capture flow on test.netlify.app.",
+  "main": "src/automation.js",
+  "scripts": {
+    "automate": "node src/automation.js"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "Daniel Podolsky",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}
