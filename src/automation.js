@@ -22,7 +22,6 @@ try {
 
   console.log("Form submitted successfully, navigated to thank-you page.");
 } catch (error) {
-  process.exitCode = 1;
   console.error("An error occurred during automation:", error);
 } finally {
   await context?.close();

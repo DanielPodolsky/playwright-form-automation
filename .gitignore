@@ -4,7 +4,5 @@ node_modules/
 # OS files
 .DS_Store
 
-# OwnYourCode framework — internal tooling, NOT part of the deliverable
-/ownyourcode/
-.claude/
-CLAUDE.md
+# Part 2 written analysis — delivered as a separate email attachment, not in the repo
+docs/part2_analysis*.txt
