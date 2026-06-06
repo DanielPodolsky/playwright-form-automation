@@ -11,3 +11,15 @@ export const submitAndConfirm = async (page) => {
   await page.getByRole("button", { name: "Request a call back" }).click();
   await page.waitForURL("**/thank-you.html**");
 };
+
+export async function gotoWithRetry(page, url, attempts = 3) {
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      await page.goto(url, { waitUntil: "domcontentloaded" });
+      return;
+    } catch (error) {
+      if (i === attempts) throw error; // all attempts failed → fail loudly
+      await page.waitForTimeout(1000); // brief pause, let the cold site wake up
+    }
+  }
+}

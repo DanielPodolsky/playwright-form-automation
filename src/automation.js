@@ -1,6 +1,10 @@
 import { chromium } from "playwright";
 import { formData } from "./formData.js";
-import { fillContactForm, submitAndConfirm } from "./formActions.js";
+import {
+  fillContactForm,
+  submitAndConfirm,
+  gotoWithRetry,
+} from "./formActions.js";
 
 let browser, context, page;
 
@@ -8,7 +12,7 @@ try {
   browser = await chromium.launch({ headless: false });
   context = await browser.newContext();
   page = await context.newPage();
-  await page.goto("https://test.netlify.app/");
+  await gotoWithRetry(page, "https://test.netlify.app/");
 
   await fillContactForm(page, formData);
 
