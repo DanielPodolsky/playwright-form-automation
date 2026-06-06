@@ -10,16 +10,19 @@
 
 ## Prerequisites
 
+- **Git** (to clone the repository)
 - **Node.js ≥ 18** (developed on v24)
 
 ## Installation
 
 ```bash
+git clone https://github.com/DanielPodolsky/playwright-form-automation.git
+cd playwright-form-automation
 npm install
 npx playwright install chromium
 ```
 
-Two commands, because they install two different things: `npm install` pulls the Playwright **library** (the driver - the code that knows _how_ to control a browser), and `npx playwright install chromium` downloads the actual **Chromium browser binary** it drives. The browser is large and lives in a shared global cache, so it isn't bundled with the package.
+The two **install** commands do two different things: `npm install` pulls the Playwright **library** (the driver - the code that knows _how_ to control a browser), and `npx playwright install chromium` downloads the actual **Chromium browser binary** it drives. The browser is large and lives in a shared global cache, so it isn't bundled with the package.
 
 ## Usage
 
@@ -33,7 +36,7 @@ A Chromium window opens and you'll watch it: fill the five fields, change **Numb
 Form submitted successfully, navigated to thank-you page.
 ```
 
-If any step fails, the script logs a clear error and exits with a non-zero code (so a CI system would catch the failure).
+If any step fails, the script logs a clear error and closes the browser cleanly.
 
 ## Project Structure
 
